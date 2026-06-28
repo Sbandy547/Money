@@ -9,8 +9,19 @@ export function CategoryDetail() {
   
   const { data: categories } = useListCategories();
   const category = categories?.find(c => c.slug === slug);
-  
-  const { data: articles, isLoading } = useListArticles({ category: slug });
+
+  // Map slug → DB category name
+  const slugToCategory: Record<string, string> = {
+    "sa-news": "SA News",
+    "africa-news": "Africa News",
+    "world-news": "World News",
+    "rugby": "Rugby",
+    "podcasts-videos": "Podcasts & Videos",
+    "the-club-house": "The Club House",
+  };
+  const categoryName = slugToCategory[slug] || slug;
+
+  const { data: articles, isLoading } = useListArticles({ category: categoryName });
 
   return (
     <div className="pb-10 min-h-screen bg-white">
