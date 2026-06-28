@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -6,6 +7,8 @@ import NotFound from "@/pages/not-found";
 
 import { Header } from "@/components/Header";
 import { CategoryNav } from "@/components/CategoryNav";
+import { SidebarDrawer } from "@/components/SidebarDrawer";
+import { LoginModal } from "@/components/LoginModal";
 import { Home } from "@/pages/Home";
 import { ArticleDetail } from "@/pages/ArticleDetail";
 import { CategoryDetail } from "@/pages/CategoryDetail";
@@ -13,9 +16,24 @@ import { CategoryDetail } from "@/pages/CategoryDetail";
 const queryClient = new QueryClient();
 
 function Layout({ children }: { children: React.ReactNode }) {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [loginOpen, setLoginOpen] = useState(false);
+
   return (
     <div className="min-h-screen bg-white text-black font-sans selection:bg-[#E8001E] selection:text-white">
-      <Header />
+      <SidebarDrawer
+        open={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+        onLoginOpen={() => setLoginOpen(true)}
+      />
+      <LoginModal
+        open={loginOpen}
+        onClose={() => setLoginOpen(false)}
+      />
+      <Header
+        onMenuOpen={() => setSidebarOpen(true)}
+        onLoginOpen={() => setLoginOpen(true)}
+      />
       <CategoryNav />
       <main className="w-full">
         {children}
