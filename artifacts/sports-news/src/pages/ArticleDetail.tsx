@@ -126,7 +126,7 @@ export function ArticleDetail() {
 
       <div className="w-full aspect-video bg-zinc-900 mb-8 md:mb-12 relative max-w-5xl mx-auto">
         <img
-          src={article.imageUrl || "/images/article-1.png"}
+          src={article.imageUrl || "/images/article-1.webp"}
           alt={article.title}
           className="w-full h-full object-cover"
         />
