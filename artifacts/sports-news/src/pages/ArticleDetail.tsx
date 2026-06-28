@@ -1,13 +1,84 @@
+import { useState } from "react";
 import { useParams, Link } from "wouter";
 import { useGetArticle } from "@workspace/api-client-react";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, Link2, Share2, Check } from "lucide-react";
 import { format } from "date-fns";
+
+function ShareBar({ title }: { title: string }) {
+  const [copied, setCopied] = useState(false);
+
+  const currentUrl = window.location.href;
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(currentUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      const el = document.createElement("textarea");
+      el.value = currentUrl;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand("copy");
+      document.body.removeChild(el);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    }
+  };
+
+  const handleShare = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, url: currentUrl });
+      } catch {
+        // dismissed by user
+      }
+    } else {
+      handleCopy();
+    }
+  };
+
+  return (
+    <div className="flex items-center gap-2 my-8 py-5 border-t border-b border-gray-100">
+      <span className="text-[10px] font-black uppercase tracking-widest text-gray-400 mr-1">Share</span>
+
+      <button
+        onClick={handleCopy}
+        className={`flex items-center gap-2 px-4 py-2.5 rounded-sm text-xs font-black uppercase tracking-widest transition-all ${
+          copied
+            ? "bg-green-600 text-white"
+            : "bg-zinc-100 text-black hover:bg-[#E8001E] hover:text-white"
+        }`}
+      >
+        {copied ? (
+          <>
+            <Check className="h-3.5 w-3.5" />
+            Copied!
+          </>
+        ) : (
+          <>
+            <Link2 className="h-3.5 w-3.5" />
+            Copy Link
+          </>
+        )}
+      </button>
+
+      <button
+        onClick={handleShare}
+        className="flex items-center gap-2 px-4 py-2.5 rounded-sm bg-zinc-100 text-black hover:bg-[#E8001E] hover:text-white text-xs font-black uppercase tracking-widest transition-all"
+      >
+        <Share2 className="h-3.5 w-3.5" />
+        Share
+      </button>
+    </div>
+  );
+}
 
 export function ArticleDetail() {
   const params = useParams();
   const id = parseInt(params.id || "0", 10);
-  
+
   const { data: article, isLoading } = useGetArticle(id);
 
   if (isLoading) {
@@ -47,15 +118,15 @@ export function ArticleDetail() {
         <h1 className="text-3xl md:text-5xl lg:text-6xl font-black leading-[1.1] mb-6 text-black uppercase tracking-tight">
           {article.title}
         </h1>
-        
+
         <p className="text-gray-700 font-medium text-lg md:text-xl mb-8 leading-snug">
           {article.excerpt}
         </p>
       </div>
 
       <div className="w-full aspect-video bg-zinc-900 mb-8 md:mb-12 relative max-w-5xl mx-auto">
-        <img 
-          src={article.imageUrl || "/images/article-1.png"} 
+        <img
+          src={article.imageUrl || "/images/article-1.png"}
           alt={article.title}
           className="w-full h-full object-cover"
         />
@@ -74,6 +145,8 @@ export function ArticleDetail() {
           </div>
         )}
 
+        <ShareBar title={article.title} />
+
         <div className="prose prose-lg md:prose-xl max-w-none text-black leading-relaxed font-serif prose-p:mb-6 prose-headings:font-sans prose-headings:font-black prose-headings:uppercase">
           {article.body ? (
             <div dangerouslySetInnerHTML={{ __html: article.body }} />
@@ -81,6 +154,8 @@ export function ArticleDetail() {
             <p>Full article content goes here. The reporter hasn't submitted the text yet, but the headlines are breaking fast.</p>
           )}
         </div>
+
+        <ShareBar title={article.title} />
       </div>
     </article>
   );
