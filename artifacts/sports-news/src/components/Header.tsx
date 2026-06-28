@@ -15,7 +15,7 @@ export function Header() {
         
         <div className="flex-1 flex justify-center">
           <Link href="/" className="flex items-center">
-            <span className="text-2xl md:text-3xl font-black text-[#E8001E] tracking-tighter" data-testid="text-logo">KICKOFF</span>
+            <span className="text-2xl md:text-3xl font-black text-[#E8001E] tracking-tighter" data-testid="text-logo">ESHIBOBO</span>
           </Link>
         </div>
         
