@@ -1,0 +1,14 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "51hN6j0bHgAkpRVNUB2Q-"
+uri = "file://artifacts/sports-news/public/images/top-story.png"
+type = "image"
+title = "Top story football match"
+
+[[generated]]
+id = "3V1ZsIiUKcEYR0Enx4gGj"
+uri = "file://artifacts/sports-news/public/images/article-1.png"
+type = "image"
+title = "Football players celebrating"

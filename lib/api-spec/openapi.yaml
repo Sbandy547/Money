@@ -1,22 +1,24 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Sports News API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: articles
+    description: News articles
+  - name: categories
+    description: News categories
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +26,122 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /articles:
+    get:
+      operationId: listArticles
+      tags: [articles]
+      summary: List articles
+      parameters:
+        - name: category
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: featured
+          in: query
+          required: false
+          schema:
+            type: boolean
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: offset
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of articles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Article"
+    post:
+      operationId: createArticle
+      tags: [articles]
+      summary: Create an article
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ArticleInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Article"
+
+  /articles/top-story:
+    get:
+      operationId: getTopStory
+      tags: [articles]
+      summary: Get the top featured story
+      responses:
+        "200":
+          description: Top story article
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Article"
+
+  /articles/{id}:
+    get:
+      operationId: getArticle
+      tags: [articles]
+      summary: Get an article by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Article
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Article"
+        "404":
+          description: Not found
+
+  /categories:
+    get:
+      operationId: listCategories
+      tags: [categories]
+      summary: List all categories
+      responses:
+        "200":
+          description: List of categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Category"
+
+  /articles/summary:
+    get:
+      operationId: getArticlesSummary
+      tags: [articles]
+      summary: Get article count summary per category
+      responses:
+        "200":
+          description: Summary of article counts by category
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ArticlesSummary"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +152,94 @@ components:
       required:
         - status
 
+    Article:
+      type: object
+      required:
+        - id
+        - title
+        - excerpt
+        - category
+        - publishedAt
+        - featured
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        excerpt:
+          type: string
+        body:
+          type: ["string", "null"]
+        category:
+          type: string
+        imageUrl:
+          type: ["string", "null"]
+        author:
+          type: ["string", "null"]
+        publishedAt:
+          type: string
+        featured:
+          type: boolean
+        topStory:
+          type: boolean
+
+    ArticleInput:
+      type: object
+      required:
+        - title
+        - excerpt
+        - category
+      properties:
+        title:
+          type: string
+        excerpt:
+          type: string
+        body:
+          type: string
+        category:
+          type: string
+        imageUrl:
+          type: string
+        author:
+          type: string
+        featured:
+          type: boolean
+        topStory:
+          type: boolean
+
+    Category:
+      type: object
+      required:
+        - id
+        - name
+        - slug
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        slug:
+          type: string
+        icon:
+          type: ["string", "null"]
+
+    ArticlesSummary:
+      type: object
+      required:
+        - total
+        - byCategory
+      properties:
+        total:
+          type: integer
+        byCategory:
+          type: array
+          items:
+            type: object
+            required:
+              - category
+              - count
+            properties:
+              category:
+                type: string
+              count:
+                type: integer
