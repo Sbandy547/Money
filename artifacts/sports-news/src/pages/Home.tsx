@@ -10,8 +10,13 @@ export function Home() {
   
   const { data: topStory, isLoading: topStoryLoading } = useGetTopStory();
   
-  // map tab to category slug if needed
-  const categoryFilter = activeTab === "latest" ? undefined : activeTab;
+  // map tab to actual DB category name
+  const tabToCategory: Record<string, string | undefined> = {
+    "latest": undefined,
+    "sa-news": "SA News",
+    "world-news": "World News",
+  };
+  const categoryFilter = tabToCategory[activeTab];
   
   const { data: articles, isLoading: articlesLoading } = useListArticles({
     category: categoryFilter,
