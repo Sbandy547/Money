@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'wouter';
-import { Article } from '@workspace/api-client-react';
+import { Article } from '@/lib/staticData';
 
 export function ArticleListItem({ article }: { article: Article }) {
   return (

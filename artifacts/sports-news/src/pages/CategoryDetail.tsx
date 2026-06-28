@@ -1,33 +1,32 @@
 import { useParams } from "wouter";
-import { useListArticles, useListCategories } from "@workspace/api-client-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ArticleListItem } from "@/components/ArticleListItem";
+import { useCategories, useArticlesByCategory } from "@/lib/staticData";
+
+const slugToCategory: Record<string, string> = {
+  "sa-news": "SA News",
+  "africa-news": "Africa News",
+  "world-news": "World News",
+  "rugby": "Rugby",
+  "podcasts-videos": "Podcasts & Videos",
+  "the-club-house": "The Club House",
+};
 
 export function CategoryDetail() {
   const params = useParams();
   const slug = params.slug || "";
-  
-  const { data: categories } = useListCategories();
-  const category = categories?.find(c => c.slug === slug);
-
-  // Map slug → DB category name
-  const slugToCategory: Record<string, string> = {
-    "sa-news": "SA News",
-    "africa-news": "Africa News",
-    "world-news": "World News",
-    "rugby": "Rugby",
-    "podcasts-videos": "Podcasts & Videos",
-    "the-club-house": "The Club House",
-  };
   const categoryName = slugToCategory[slug] || slug;
 
-  const { data: articles, isLoading } = useListArticles({ category: categoryName });
+  const { data: categories } = useCategories();
+  const category = categories?.find(c => c.slug === slug);
+
+  const { data: articles, isLoading } = useArticlesByCategory(categoryName);
 
   return (
     <div className="pb-10 min-h-screen bg-white">
       <div className="bg-[#E8001E] text-white px-4 py-8 md:py-12 flex flex-col items-center justify-center">
         <h1 className="text-4xl md:text-5xl font-black uppercase tracking-tighter">
-          {category?.name || slug.replace("-", " ")}
+          {category?.name || categoryName}
         </h1>
       </div>
 

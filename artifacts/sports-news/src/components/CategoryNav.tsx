@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "wouter";
-import { useListCategories } from "@workspace/api-client-react";
+import { useCategories } from "@/lib/staticData";
 import { Globe, Trophy, PlayCircle, MapPin, Flag, Home } from "lucide-react";
 
 const iconMap: Record<string, React.ElementType> = {
@@ -13,7 +13,7 @@ const iconMap: Record<string, React.ElementType> = {
 };
 
 export function CategoryNav() {
-  const { data: categories } = useListCategories();
+  const { data: categories } = useCategories();
 
   return (
     <div className="w-full bg-black text-white overflow-hidden">
@@ -21,8 +21,8 @@ export function CategoryNav() {
         {categories?.map((cat) => {
           const Icon = iconMap[cat.slug] || Globe;
           return (
-            <Link 
-              key={cat.id} 
+            <Link
+              key={cat.id}
               href={`/category/${cat.slug}`}
               className="flex flex-col items-center min-w-[80px] hover:text-[#E8001E] transition-colors"
               data-testid={`link-category-${cat.slug}`}
