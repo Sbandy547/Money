@@ -1,0 +1,32 @@
+[
+  {
+    "id": 2,
+    "name": "Africa News",
+    "slug": "africa-news"
+  },
+  {
+    "id": 5,
+    "name": "Podcasts & Videos",
+    "slug": "podcasts-videos"
+  },
+  {
+    "id": 4,
+    "name": "Rugby",
+    "slug": "rugby"
+  },
+  {
+    "id": 1,
+    "name": "SA News",
+    "slug": "sa-news"
+  },
+  {
+    "id": 6,
+    "name": "The Club House",
+    "slug": "club-house"
+  },
+  {
+    "id": 3,
+    "name": "World News",
+    "slug": "world-news"
+  }
+]
