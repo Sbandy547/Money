@@ -31,7 +31,7 @@ export function Home() {
       ) : topStory ? (
         <Link href={`/article/${topStory.id}`} className="block relative w-full aspect-[4/5] md:aspect-video bg-black overflow-hidden group">
           <img 
-            src={topStory.imageUrl || "/images/top-story.png"} 
+            src={topStory.imageUrl || "/images/top-story.webp"} 
             alt={topStory.title} 
             className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700"
           />
