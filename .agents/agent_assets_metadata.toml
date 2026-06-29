@@ -23,3 +23,9 @@ id = "TqaFNSjEfCzjDOfiD6RSv"
 uri = "file://htaccess.txt"
 type = "text"
 title = ".htaccess file (rename after upload)"
+
+[[outputs]]
+id = "3iF2nw1RxouI97uqeKJNm"
+uri = "file://eshibobo-hostinger.zip"
+type = "unspecified"
+title = "ESHIBOBO — Hostinger Upload (proper .zip with .htaccess)"
