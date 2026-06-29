@@ -1,5 +1,4 @@
 uploads = []
-outputs = []
 
 [[generated]]
 id = "51hN6j0bHgAkpRVNUB2Q-"
@@ -12,3 +11,9 @@ id = "3V1ZsIiUKcEYR0Enx4gGj"
 uri = "file://artifacts/sports-news/public/images/article-1.png"
 type = "image"
 title = "Football players celebrating"
+
+[[outputs]]
+id = "l8vHlbdOzMq2VSyjg6oWx"
+uri = "file://eshibobo-hostinger.tar.gz"
+type = "unspecified"
+title = "ESHIBOBO — Hostinger Upload Package"
