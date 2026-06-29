@@ -17,3 +17,9 @@ id = "l8vHlbdOzMq2VSyjg6oWx"
 uri = "file://eshibobo-hostinger.tar.gz"
 type = "unspecified"
 title = "ESHIBOBO — Updated (Bafana result + Brazil vs Japan)"
+
+[[outputs]]
+id = "TqaFNSjEfCzjDOfiD6RSv"
+uri = "file://htaccess.txt"
+type = "text"
+title = ".htaccess file (rename after upload)"
